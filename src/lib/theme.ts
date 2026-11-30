@@ -62,6 +62,7 @@ export const shadows = {
   lg: "var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05))",
   xl: "var(--shadow-xl, 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -5px rgba(0, 0, 0, 0.04))",
   inner: "var(--shadow-inner, inset 0 2px 4px 0 rgba(0, 0, 0, 0.05))",
+  glass: "0 4px 20px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.05) inset",
 };
 
 export const transitions = {
@@ -85,4 +86,12 @@ export const zIndex = {
   _30: "var(--zindex-30, 30)",
   _40: "var(--zindex-40, 40)",
   _50: "var(--zindex-50, 50)",
+};
+
+export const glass = {
+  bg: "rgba(255, 255, 255, 0.1)",
+  border: "1px solid rgba(255, 255, 255, 0.2)",
+  backdrop: "blur(12px)",
+  bgHover: "rgba(255, 255, 255, 0.2)",
+  borderHover: "1px solid rgba(255, 255, 255, 0.3)",
 };

@@ -881,42 +881,42 @@ function TiltCard({ children }: { children: React.ReactNode }) {
 
 function MetricCard({ title, value, suffix, change, tone = "neutral", icon: Icon, color, bgColor, borderColor, hoverClass = "", spark }: MetricCardProps) {
   return (
-    <div className={`premium-surface rounded-2xl p-4 sm:p-5 relative overflow-hidden ${borderColor} ${hoverClass} fade-up`}>
-     <TiltCard>
-      {/* Top accent line - estética psicologia premium */}
-      <div className="absolute top-0 left-4 right-4 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-60 group-hover:via-[var(--primary)]/30 transition-all duration-500" />
-      {/* Corner glow */}
-      <div className="absolute top-0 right-0 -mt-6 -mr-6 w-28 h-28 bg-gradient-to-br from-white/5 to-transparent rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+    <div className={`glass-card rounded-2xl p-4 sm:p-5 relative overflow-hidden fade-up`}>
+      <div className="backdrop-blur-md bg-[var(--glass-bg)] border border-[var(--glass-border)] transition-all duration-300 hover:border-[var(--glass-border-hover)] hover:bg-[var(--glass-bg-hover)]">
+        <TiltCard>
+          {/* Top accent line */}
+          <div className="absolute top-0 left-4 right-4 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-60 group-hover:via-[var(--primary)]/30 transition-all duration-500" />
+          {/* Corner glow */}
+          <div className="absolute top-0 right-0 -mt-6 -mr-6 w-28 h-28 bg-gradient-to-br from-white/5 to-transparent rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
-      <div className="flex items-center justify-between mb-4 relative z-10">
-        <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${bgColor} border border-white/5`}>
-          <Icon className={color} size={22} />
-        </div>
-        <div className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${
-          tone === "positive"
-            ? "bg-[var(--status-concluido-bg)] text-[var(--status-concluido)] border border-[rgba(77,167,104,0.2)]"
-            : tone === "warning"
-            ? "bg-[var(--color-warning)/10] text-[var(--color-warning)] border border-[var(--color-warning)]/20"
-            : "bg-[var(--color-card)/0.06] text-[var(--color-text)]"
-        }`}>
-          {change}
+          <div className="flex items-center justify-between mb-4 relative z-10">
+            <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${bgColor} border border-white/5`}>
+              <Icon className={color} size={22} />
+            </div>
+            <div className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${
+              tone === "positive"
+                ? "bg-[var(--status-concluido-bg)] text-[var(--status-concluido)] border border-[rgba(77,167,104,0.2)]"
+                : tone === "warning"
+                ? "bg-[var(--color-warning)/10] text-[var(--color-warning)] border border-[var(--color-warning)]/20"
+                : "bg-[var(--color-card)/0.06] text-[var(--color-text)]"
+            }`}>
+              {change}
+            </div>
+          </div>
+          <h3 className="text-[var(--color-text-muted)] text-xs font-semibold mb-1.5 relative z-10 uppercase tracking-wide">{title}</h3>
+          <p className="text-2xl sm:text-3xl font-extrabold text-[var(--color-text-inverted)] tracking-tight relative z-10">
+            <SpringNumber value={value} />{suffix}
+          </p>{spark ? (
+            <div className="mt-1.5 relative z-10 opacity-90">
+              <MiniSpark points={spark.points} color={spark.color} active={spark.active} />
+            </div>
+          ) : null}
+        </TiltCard>
+      </div>
+      <div className="absolute inset-0 rounded-2xl opacity-30 group-hover:opacity-0 transition-opacity duration-500">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/10 rounded-full animate-pulse-soft">
         </div>
       </div>
-      <h3 className="text-[var(--color-text-muted)] text-xs font-semibold mb-1.5 relative z-10 uppercase tracking-wide">{title}</h3>
-      <p className="text-2xl sm:text-3xl font-extrabold text-[var(--color-text-inverted)] tracking-tight relative z-10">
-        <SpringNumber value={value} />{suffix}
-      </p>{spark ? (
-        <div className="mt-1.5 relative z-10 opacity-90">
-          <MiniSpark points={spark.points} color={spark.color} active={spark.active} />
-        </div>
-      ) : null}
-     </TiltCard>
-
-     {/* Pulso respirável usando CSS animation */}
-     <div className="absolute inset-0 rounded-2xl opacity-30 group-hover:opacity-0 transition-opacity duration-500">
-       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/10 rounded-full animate-pulse-soft">
-       </div>
-     </div>
     </div>
   );
 }
