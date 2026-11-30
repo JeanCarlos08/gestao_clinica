@@ -896,14 +896,14 @@ function MetricCard({ title, value, suffix, change, tone = "neutral", icon: Icon
           tone === "positive"
             ? "bg-[var(--status-concluido-bg)] text-[var(--status-concluido)] border border-[rgba(77,167,104,0.2)]"
             : tone === "warning"
-            ? "bg-amber-500/10 text-amber-400 border border-amber-500/20"
-            : "bg-white/[0.06] text-[var(--text-label)]"
+            ? "bg-[var(--color-warning)/10] text-[var(--color-warning)] border border-[var(--color-warning)]/20"
+            : "bg-[var(--color-card)/0.06] text-[var(--color-text)]"
         }`}>
           {change}
         </div>
       </div>
-      <h3 className="text-[var(--text-label)] text-xs font-semibold mb-1.5 relative z-10 uppercase tracking-wide">{title}</h3>
-      <p className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight relative z-10">
+      <h3 className="text-[var(--color-text-muted)] text-xs font-semibold mb-1.5 relative z-10 uppercase tracking-wide">{title}</h3>
+      <p className="text-2xl sm:text-3xl font-extrabold text-[var(--color-text-inverted)] tracking-tight relative z-10">
         <SpringNumber value={value} />{suffix}
       </p>{spark ? (
         <div className="mt-1.5 relative z-10 opacity-90">
@@ -914,7 +914,7 @@ function MetricCard({ title, value, suffix, change, tone = "neutral", icon: Icon
 
      {/* Pulso respirável usando CSS animation */}
      <div className="absolute inset-0 rounded-2xl opacity-30 group-hover:opacity-0 transition-opacity duration-500">
-       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-emerald-500/20 border border-emerald-500/10 rounded-full animate-pulse-soft">
+       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/10 rounded-full animate-pulse-soft">
        </div>
      </div>
     </div>

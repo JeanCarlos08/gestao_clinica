@@ -21,18 +21,18 @@ const Clock = memo(function Clock() {
     const id = setInterval(update, 30000);
     return () => clearInterval(id);
   }, []);
-  return <span className="text-[11px] font-semibold text-[#a8e8b7]">{time}</span>;
+  return <span className="text-[11px] font-semibold text-[var(--color-text)]">{time}</span>;
 });
 
 const NAV_ITEMS = [
-  { href: "/dashboard",     label: "Dashboard",    icon: Home,          color: "text-emerald-400" },
-  { href: "/pacientes",     label: "Pacientes",    icon: Users,         color: "text-blue-400" },
-  { href: "/atendimentos",  label: "Atendimentos", icon: ClipboardList, color: "text-violet-400" },
-  { href: "/laudos",        label: "Laudos",       icon: FileText,      color: "text-amber-400" },
-  { href: "/documentos",    label: "Documento",    icon: FileEdit,      color: "text-emerald-400" },
-  { href: "/relatorios",    label: "Relatórios",   icon: BarChart2,     color: "text-cyan-400" },
-  { href: "/upload",        label: "Upload",       icon: Upload,        color: "text-pink-400" },
-  { href: "/configuracoes", label: "Configurações",icon: Settings,      color: "text-slate-400" },
+  { href: "/dashboard",     label: "Dashboard",    icon: Home,          color: "text-[var(--color-primary)]" },
+  { href: "/pacientes",     label: "Pacientes",    icon: Users,         color: "text-[var(--color-primary)]" },
+  { href: "/atendimentos",  label: "Atendimentos", icon: ClipboardList, color: "text-[var(--color-primary)]" },
+  { href: "/laudos",        label: "Laudos",       icon: FileText,      color: "text-[var(--color-primary)]" },
+  { href: "/documentos",    label: "Documento",    icon: FileEdit,      color: "text-[var(--color-primary)]" },
+  { href: "/relatorios",    label: "Relatórios",   icon: BarChart2,     color: "text-[var(--color-primary)]" },
+  { href: "/upload",        label: "Upload",       icon: Upload,        color: "text-[var(--color-primary)]" },
+  { href: "/configuracoes", label: "Configurações",icon: Settings,      color: "text-[var(--color-primary)]" },
 ];
 
 export default function Sidebar() {
