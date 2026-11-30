@@ -77,7 +77,7 @@ export default function LaudosPage() {
       const res = await fetch(`${API_BASE}/laudos`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${tk}` },
-        body: JSON.stringify({ titulo: "Documento sem título", conteudo_html: "<p></p>" }),
+        body: JSON.stringify({ titulo: "Documento sem título", conteudo_html: "<p>Seja bem-vindo(a) ao sistema de gestão da clínica. Este é um novo documento. Begin by importing your template DOCX using the \"Importar DOCX\" button in the editor toolbar.</p>" }),
       });
       if (res.ok) {
         const d = await res.json();
