@@ -1,9 +1,9 @@
-import { tryRefreshToken, clearRefreshToken } from "./auth";
+import { tryRefreshToken, clearRefreshToken, storage } from "./auth";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "/api";
 
 export async function authFetch(url: string, options: RequestInit = {}): Promise<Response> {
-  const token = localStorage.getItem("token");
+  const token = storage.getItem("token");
   if (!token) {
     window.location.href = "/";
     throw new Error("No token");
@@ -19,8 +19,7 @@ export async function authFetch(url: string, options: RequestInit = {}): Promise
       res = await fetch(url, { ...options, headers: retryHeaders });
     }
     if (!newToken || res.status === 401) {
-      localStorage.removeItem("token");
-      clearRefreshToken();
+      storage.clear();
       window.location.href = "/";
       throw new Error("Session expired");
     }
@@ -30,7 +29,7 @@ export async function authFetch(url: string, options: RequestInit = {}): Promise
 }
 
 export async function swrFetcher(url: string) {
-  const token = localStorage.getItem("token");
+  const token = storage.getItem("token");
   if (!token) {
     window.location.href = "/";
     return [];
@@ -44,8 +43,7 @@ export async function swrFetcher(url: string) {
       res = await fetch(url, { headers: { Authorization: `Bearer ${newToken}` } });
     }
     if (!newToken || res.status === 401) {
-      localStorage.removeItem("token");
-      clearRefreshToken();
+      storage.clear();
       window.location.href = "/";
       return [];
     }

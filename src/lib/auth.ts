@@ -1,3 +1,6 @@
+import { storage } from "./secure-storage";
+export { storage };
+
 export interface LoggedUserProfile {
   username: string;
   role: string;
@@ -103,15 +106,15 @@ export function requireAuth(): boolean {
 }
 
 export function getRefreshToken(): string | null {
-  return localStorage.getItem("refresh_token");
+  return storage.getItem("refresh_token");
 }
 
 export function setRefreshToken(token: string): void {
-  localStorage.setItem("refresh_token", token);
+  storage.setItem("refresh_token", token);
 }
 
 export function clearRefreshToken(): void {
-  localStorage.removeItem("refresh_token");
+  storage.clear();
 }
 
 export async function tryRefreshToken(): Promise<string | null> {
@@ -125,7 +128,7 @@ export async function tryRefreshToken(): Promise<string | null> {
     });
     if (!res.ok) return null;
     const data = await res.json();
-    localStorage.setItem("token", data.access_token);
+    storage.setItem("token", data.access_token);
     if (data.refresh_token) setRefreshToken(data.refresh_token);
     return data.access_token;
   } catch (e) { console.debug("tryRefreshToken: refresh failed", e); return null; }

@@ -722,8 +722,13 @@ export default function AtendimentosPage() {
                 {anexoMsg && <div className="col-span-2 text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">{anexoMsg}</div>}
               </div>
               <div className="pt-4 flex justify-end gap-3">
-                <button type="button" onClick={() => setShowModal(false)} className="px-5 py-2.5 text-sm font-bold text-[var(--text-muted)] hover:text-white transition-colors">Cancelar</button>
-                <button type="submit" disabled={saving} className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-black font-bold px-6 py-2.5 rounded-xl text-sm transition-colors shadow-[0_0_15px_rgba(77,167,104,0.25)] hover:shadow-[0_0_25px_rgba(77,167,104,0.4)] disabled:opacity-60 flex items-center gap-2">
+                <button type="button" onClick={() => setShowModal(false)}
+                  className="px-5 py-2.5 text-sm font-bold text-[var(--text-muted)] hover:text-white transition-colors"
+                  aria-label="Cancelar cadastro de atendimento">Cancelar</button>
+                <button type="submit" disabled={saving}
+                  className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-black font-bold px-6 py-2.5 rounded-xl text-sm transition-colors shadow-[0_0_15px_rgba(77,167,104,0.25)] hover:shadow-[0_0_25px_rgba(77,167,104,0.4)] disabled:opacity-60 flex items-center gap-2"
+                  aria-label={saving ? "Salvando atendimento" : "Salvar atendimento"}
+                  title={saving ? "Salvando atendimento" : "Salvar atendimento"}>
                   {saving && <Loader2 size={14} className="animate-spin" />} {saving ? "Salvando..." : "Salvar"}
                 </button>
               </div>

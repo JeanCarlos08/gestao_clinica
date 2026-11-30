@@ -4,13 +4,14 @@ import { createAccessToken, createRefreshToken } from "@/lib/jwt";
 import { verifyPassword } from "@/lib/password";
 import { config } from "@/lib/config";
 import { getClientIp, jsonOk, jsonError } from "@/lib/utils";
-import { ensureSchema } from "@/lib/db";
+import { ensureInitialized } from "@/lib/db";
+import { getLimiter, resetLimiter } from "@/lib/rate-limiter";
 
 let schemaReady = false;
 
 async function ensureDb() {
   if (!schemaReady) {
-    await ensureSchema();
+    await ensureInitialized();
     schemaReady = true;
   }
 }
@@ -59,6 +60,15 @@ export async function POST(request: NextRequest) {
     return jsonError("Usuário e senha são obrigatórios.", 400);
   }
 
+  const rateLimit = getLimiter(`login:${ip}`, { max: config.maxLoginAttempts + 2, windowMs: 60 * 1000 });
+
+  if (!rateLimit.allowed) {
+    return jsonError(
+      `Muitas tentativas de login. Tente novamente em ${Math.ceil((rateLimit.resetAt - Date.now()) / 60000)} minutos.`,
+      429
+    );
+  }
+
   if (await checkBruteForce(username)) {
     return jsonError(
       `Conta temporariamente bloqueada por excesso de tentativas. Tente novamente em ${config.loginBlockMinutes} minutos.`,
@@ -90,6 +100,9 @@ export async function POST(request: NextRequest) {
   }
 
   await recordLoginAttempt(username, authenticated, ip);
+  if (!authenticated) {
+    resetLimiter(`login:${ip}`);
+  }
 
   if (!authenticated) {
     return jsonError("Usuário ou senha incorretos.", 401);

@@ -679,9 +679,12 @@ export default function PacientesPage() {
               </div>
               <div className="pt-4 flex justify-end gap-3 border-t border-[var(--border)]">
                 <button type="button" onClick={() => setShowModal(false)}
-                  className="px-5 py-2.5 text-sm font-bold text-[var(--text-muted)] hover:text-white transition-colors">Cancelar</button>
+                  className="px-5 py-2.5 text-sm font-bold text-[var(--text-muted)] hover:text-white transition-colors"
+                  aria-label="Cancelar cadastro de paciente">Cancelar</button>
                 <button type="submit" disabled={saving}
-                  className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-black font-bold px-6 py-2.5 rounded-xl text-sm transition-colors shadow-[0_0_15px_rgba(77,167,104,0.25)] disabled:opacity-50 flex items-center gap-2">
+                  className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-black font-bold px-6 py-2.5 rounded-xl text-sm transition-colors shadow-[0_0_15px_rgba(77,167,104,0.25)] disabled:opacity-50 flex items-center gap-2"
+                  aria-label={saving ? "Salvando paciente" : "Salvar paciente"}
+                  title={saving ? "Salvando paciente" : "Salvar paciente"}>
                   {saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
                   Salvar
                 </button>

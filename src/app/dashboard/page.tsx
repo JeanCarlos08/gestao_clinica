@@ -363,7 +363,8 @@ export default function DashboardPage() {
               tabIndex={0}
               onClick={() => setFaturamentoOpen(true)}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setFaturamentoOpen(true); }}
-              className="cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-2xl"
+              className="cursor-outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-2xl"
+              aria-label="Ver detalhes do faturamento mensal"
               title="Ver detalhes do faturamento mensal"
             >
               <MetricCard
