@@ -881,7 +881,7 @@ function TiltCard({ children }: { children: React.ReactNode }) {
 
 function MetricCard({ title, value, suffix, change, tone = "neutral", icon: Icon, color, bgColor, borderColor, hoverClass = "", spark }: MetricCardProps) {
   return (
-    <div className={`premium-surface rounded-2xl p-4 sm:p-5 relative overflow-hidden ${borderColor} ${hoverClass} fade-up`}>
+    <div className={`glass-card card-dashboard ${hoverClass} fade-up card-interactive`}>
      <TiltCard>
       {/* Top accent line - estética psicologia premium */}
       <div className="absolute top-0 left-4 right-4 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-60 group-hover:via-[var(--primary)]/30 transition-all duration-500" />

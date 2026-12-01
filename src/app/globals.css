@@ -1083,6 +1083,69 @@ body { font-variant-numeric: tabular-nums; }
   100% { transform: translateX(320%); }
 }
 
+/* ── Cards de Vidro Acrílico ─────────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 0.75rem;
+  transition: all 0.2s ease;
+}
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* ── Tamanho padronizado para cards do dashboard ──────────────────── */
+.card-dashboard {
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+}
+.card-dashboard .icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  margin-bottom: 0.5rem;
+}
+.card-dashboard .label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+/* ── Hover interativo em cards ───────────────────────────────────── */
+.card-interactive {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+  will-change: transform;
+}
+.card-interactive:hover { transform: translateY(-2px); }
+.card-interactive:active { transform: translateY(0) scale(0.995); }
+
+/* ── Badges de status nos cards ──────────────────────────────────── */
+.badge-status {
+  display: inline-flex;
+  padding: 0.25rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.badge-status.concluido {
+  background: rgba(77,167,104,0.08);
+  color: #4DA768;
+}
+.badge-status.andamento {
+  background: rgba(245,158,11,0.08);
+  color: #f59e0b;
+}
+
 /* Impressão: ocultar chrome do app durante a impressão de relatórios */
 @media print {
   aside, .sidebar-premium, .command-overlay, .toast-bar, .app-bg-photo { display: none !important; }
