@@ -1,5 +1,14 @@
 import type { Metadata } from "next";
-import { Manrope, Inter } from "next/font/google";
+// import { Manrope, Inter } from "next/font/google"; // Comentado: causa erro de build no Vercel (next/font Google loader)
+// Usando fontes do sistema como fallback para garantir build remoto
+const manrope = {
+  variable: "--font-manrope",
+  // fallback: "Manrope, 'Segoe UI', Tahoma, Arial, sans-serif"
+};
+const inter = {
+  variable: "--font-inter",
+  // fallback: "Inter, 'Segoe UI', Tahoma, Arial, sans-serif"
+};
 import Sidebar from "@/components/Sidebar";
 import AiChatPopup from "@/components/AiChatPopup";
 import { ToastProvider } from "@/components/Toast";
@@ -9,21 +18,6 @@ import ErrorBoundary from "@/components/ErrorBoundary";
 import ParallaxBg from "@/components/ParallaxBg";
 import PageTransition from "@/components/PageTransition";
 import "./globals.css";
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-  variable: "--font-manrope",
-  preload: true,
-});
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  display: "swap",
-  variable: "--font-inter",
-  preload: true,
-});
 
 export const metadata: Metadata = {
   title: "MVP Psicologia",
