@@ -5,7 +5,6 @@ import { verifyPassword } from "@/lib/password";
 import { config } from "@/lib/config";
 import { getClientIp, jsonOk, jsonError } from "@/lib/utils";
 import { ensureInitialized } from "@/lib/db";
-import { getLimiter, resetLimiter } from "@/lib/rate-limiter";
 
 let schemaReady = false;
 
@@ -16,31 +15,8 @@ async function ensureDb() {
   }
 }
 
-async function checkBruteForce(username: string): Promise<boolean> {
-  try {
-    const cutoff = new Date(Date.now() - config.loginBlockMinutes * 60 * 1000).toISOString();
-    const attempts = await sql`
-      SELECT COUNT(*) as cnt FROM login_attempts
-      WHERE username = ${username} AND sucesso = false AND tentado_em > ${cutoff}
-    `;
-    return (attempts[0]?.cnt ?? 0) >= config.maxLoginAttempts;
-  } catch {
-    return false;
-  }
-}
-
-async function recordLoginAttempt(username: string, success: boolean, ip: string) {
-  try {
-    await sql`INSERT INTO login_attempts (username, ip_address, sucesso) VALUES (${username}, ${ip}, ${success})`;
-    if (success) {
-      await sql`UPDATE login_attempts SET sucesso = true WHERE username = ${username} AND ip_address = ${ip} AND id = (SELECT id FROM login_attempts WHERE username = ${username} ORDER BY id DESC LIMIT 1)`;
-    }
-  } catch {}
-}
-
 export async function POST(request: NextRequest) {
   await ensureDb();
-  const ip = getClientIp(request);
 
   let username: string;
   let password: string;
@@ -60,58 +36,34 @@ export async function POST(request: NextRequest) {
     return jsonError("Usuário e senha são obrigatórios.", 400);
   }
 
-  const rateLimit = getLimiter(`login:${ip}`, { max: config.maxLoginAttempts + 2, windowMs: 60 * 1000 });
-
-  if (!rateLimit.allowed) {
-    return jsonError(
-      `Muitas tentativas de login. Tente novamente em ${Math.ceil((rateLimit.resetAt - Date.now()) / 60000)} minutos.`,
-      429
-    );
-  }
-
-  if (await checkBruteForce(username)) {
-    return jsonError(
-      `Conta temporariamente bloqueada por excesso de tentativas. Tente novamente em ${config.loginBlockMinutes} minutos.`,
-      429
-    );
-  }
-
   let authenticated = false;
   let userRole = "admin";
 
-  // Mode 1: DB user
-  try {
-    const users = await sql`SELECT id, username, role FROM users WHERE username = ${username}`;
-    if (users.length > 0) {
-      const user = users[0];
-      const hashes = await sql`SELECT password_hash FROM users WHERE username = ${username}`;
-      if (hashes.length > 0 && verifyPassword(password, hashes[0].password_hash)) {
-        authenticated = true;
-        userRole = user.role || "admin";
-      }
-    }
-  } catch {}
-
-  // Mode 2: .env fallback
-  if (!authenticated && config.authPassword) {
+  // Mode 1: .env fallback (credenciais padrões)
+  if (config.authUsername && config.authPassword) {
     if (username === config.authUsername && verifyPassword(password, config.authPassword)) {
       authenticated = true;
     }
   }
 
-  await recordLoginAttempt(username, authenticated, ip);
+  // Mode 2: DB user
   if (!authenticated) {
-    resetLimiter(`login:${ip}`);
+    try {
+      const users = await sql`SELECT id, username, role FROM users WHERE username = ${username}`;
+      if (users.length > 0) {
+        const user = users[0];
+        const hashes = await sql`SELECT password_hash FROM users WHERE username = ${username}`;
+        if (hashes.length > 0 && verifyPassword(password, hashes[0].password_hash)) {
+          authenticated = true;
+          userRole = user.role || "admin";
+        }
+      }
+    } catch {}
   }
 
   if (!authenticated) {
     return jsonError("Usuário ou senha incorretos.", 401);
   }
-
-  // Update last_login
-  try {
-    await sql`UPDATE users SET last_login = NOW() WHERE username = ${username}`;
-  } catch {}
 
   const accessToken = await createAccessToken({ sub: username, role: userRole });
   const refreshToken = await createRefreshToken({ sub: username, role: userRole });
