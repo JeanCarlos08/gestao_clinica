@@ -176,37 +176,6 @@ export default function ConfigPage() {
     if (persist) persistAccent(value);
   };
 
-  const ACCENTS: { id: string; nome: string; hex: string }[] = [
-    { id: "esmeralda", nome: "Esmeralda", hex: "#4DA768" },
-    { id: "petroleo", nome: "Azul-petróleo", hex: "#2E86AB" },
-    { id: "vinho", nome: "Vinho", hex: "#C05650" },
-    { id: "dourado", nome: "Dourado", hex: "#C99A27" },
-    { id: "oceano", nome: "Azul", hex: "#3B82F6" },
-    { id: "turquesa", nome: "Turquesa", hex: "#06B6D4" },
-    { id: "violeta", nome: "Violeta", hex: "#8B5CF6" },
-    { id: "rosa", nome: "Rosa", hex: "#EC4899" },
-    { id: "coral", nome: "Coral", hex: "#F97316" },
-    { id: "lima", nome: "Verde-limão", hex: "#84CC16" },
-    { id: "grafite", nome: "Grafite", hex: "#64748B" },
-  ];
-
-  const applyAccent = async (id: string) => {
-    clearCustomVars();
-    setAccent(id);
-    document.documentElement.setAttribute("data-accent", id === "esmeralda" ? "" : id);
-    if (id === "esmeralda") document.documentElement.removeAttribute("data-accent");
-    try { localStorage.setItem("accent", id === "esmeralda" ? "" : id); } catch {}
-    const tk = getToken();
-    if (!tk) return;
-    try {
-      await fetch(`${API_BASE}/configuracoes`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${tk}` },
-        body: JSON.stringify({ accent_color: id === "esmeralda" ? "" : id }),
-      });
-    } catch { /* silencioso — visual já aplicado */ }
-  };
-
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     const tk = getToken();
@@ -457,22 +426,6 @@ export default function ConfigPage() {
                         </div>
                         <div className="mt-3">
                           <label className="block text-[10px] font-bold text-[var(--text-label)] uppercase tracking-wider mb-2">Cor de identidade (accent)</label>
-                          <div className="flex items-center gap-2 flex-wrap">
-                            {ACCENTS.map(a => (
-                              <button
-                                key={a.id}
-                                type="button"
-                                onClick={() => applyAccent(a.id)}
-                                title={a.nome}
-                                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-[11px] font-bold transition-all btn-motion ${accent === a.id ? "border-[var(--border-light)] bg-[var(--card-hover)] text-white shadow-md" : "border-[var(--border)] text-[var(--text-muted)] hover:text-white hover:bg-[var(--card-hover)]"}`}
-                              >
-                                <span className="w-3.5 h-3.5 rounded-full border border-black/20" style={{ background: a.hex }} />
-                                {a.nome}
-                                {accent === a.id && <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]" />}
-                              </button>
-                            ))}
-                          </div>
-
                           <div className={`mt-3 rounded-xl border p-3 transition-colors ${accent.startsWith("custom:") ? "border-[var(--primary)]/50 bg-[var(--primary)]/[0.06]" : "border-[var(--border)] bg-white/[0.02]"}`}>
                             <div className="flex items-center justify-between mb-2">
                               <span className="text-[10px] font-bold text-[var(--text-label)] uppercase tracking-wider">Cor personalizada</span>
