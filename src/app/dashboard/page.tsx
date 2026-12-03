@@ -412,7 +412,7 @@ export default function DashboardPage() {
       {/* ── Indicadores de Adesão (psicologia) ─────────────────── */}
       {!isFirstLoad && totalAtendimentos > 0 && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-6 fade-up-delay-1">
-          <div className="premium-surface rounded-2xl p-4 border border-red-500/15 hover:border-red-500/30 transition-colors">
+          <div className="glass-card card-interactive rounded-2xl p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-[11px] font-bold text-[var(--text-label)] uppercase tracking-wider">Faltas</span>
               <span className="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/15 flex items-center justify-center"><AlertCircle size={14} className="text-red-400" /></span>
@@ -421,7 +421,7 @@ export default function DashboardPage() {
             <div className="text-xs text-[var(--text-muted)] mt-1">{taxaFaltas}% do total • {faltou > 0 ? "atenção" : "ótimo"}</div>
             <div className="mt-3 progress-bar h-1.5"><div className="progress-fill" style={{ width: `${taxaFaltas}%`, background: "#ef4444" }} /></div>
           </div>
-          <div className="premium-surface rounded-2xl p-4 border border-amber-500/15 hover:border-amber-500/30 transition-colors">
+          <div className="glass-card card-interactive rounded-2xl p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-[11px] font-bold text-[var(--text-label)] uppercase tracking-wider">Cancelados</span>
               <span className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/15 flex items-center justify-center"><XCircle size={14} className="text-amber-400" /></span>
@@ -430,7 +430,7 @@ export default function DashboardPage() {
             <div className="text-xs text-[var(--text-muted)] mt-1">{totalAtendimentos > 0 ? Math.round((cancelados/totalAtendimentos)*100) : 0}% do total</div>
             <div className="mt-3 progress-bar h-1.5"><div className="progress-fill" style={{ width: `${totalAtendimentos>0?Math.round((cancelados/totalAtendimentos)*100):0}%`, background: "#f59e0b" }} /></div>
           </div>
-          <div className="premium-surface rounded-2xl p-4 border border-blue-500/15 hover:border-blue-500/30 transition-colors">
+          <div className="glass-card card-interactive rounded-2xl p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-[11px] font-bold text-[var(--text-label)] uppercase tracking-wider">Reagendados</span>
               <span className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/15 flex items-center justify-center"><RotateCcw size={14} className="text-blue-400" /></span>
@@ -439,7 +439,7 @@ export default function DashboardPage() {
             <div className="text-xs text-[var(--text-muted)] mt-1">Remarcações</div>
             <div className="mt-3 progress-bar h-1.5"><div className="progress-fill" style={{ width: `${totalAtendimentos>0?Math.round((reagendados/totalAtendimentos)*100):0}%`, background: "#3b82f6" }} /></div>
           </div>
-          <div className="premium-surface rounded-2xl p-4 border border-emerald-500/15 hover:border-emerald-500/30 transition-colors">
+          <div className="glass-card card-interactive rounded-2xl p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-[11px] font-bold text-[var(--text-label)] uppercase tracking-wider">Concluídos</span>
               <span className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/15 flex items-center justify-center"><CalendarCheck size={14} className="text-emerald-400" /></span>
