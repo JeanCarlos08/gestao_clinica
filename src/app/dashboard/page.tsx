@@ -414,38 +414,38 @@ export default function DashboardPage() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-6 fade-up-delay-1">
           <div className="glass-card card-interactive rounded-2xl p-4">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-bold text-[var(--text-label)] uppercase tracking-wider">Faltas</span>
+              <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Faltas</span>
               <span className="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/15 flex items-center justify-center"><AlertCircle size={14} className="text-red-400" /></span>
             </div>
             <div className="text-2xl font-extrabold text-white">{faltou}</div>
-            <div className="text-xs text-[var(--text-muted)] mt-1">{taxaFaltas}% do total • {faltou > 0 ? "atenção" : "ótimo"}</div>
+            <div className="text-xs text-[var(--text-secondary)] mt-1">{taxaFaltas}% do total • {faltou > 0 ? "atenção" : "ótimo"}</div>
             <div className="mt-3 progress-bar h-1.5"><div className="progress-fill" style={{ width: `${taxaFaltas}%`, background: "#ef4444" }} /></div>
           </div>
           <div className="glass-card card-interactive rounded-2xl p-4">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-bold text-[var(--text-label)] uppercase tracking-wider">Cancelados</span>
+              <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Cancelados</span>
               <span className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/15 flex items-center justify-center"><XCircle size={14} className="text-amber-400" /></span>
             </div>
             <div className="text-2xl font-extrabold text-white">{cancelados}</div>
-            <div className="text-xs text-[var(--text-muted)] mt-1">{totalAtendimentos > 0 ? Math.round((cancelados/totalAtendimentos)*100) : 0}% do total</div>
+            <div className="text-xs text-[var(--text-secondary)] mt-1">{totalAtendimentos > 0 ? Math.round((cancelados/totalAtendimentos)*100) : 0}% do total</div>
             <div className="mt-3 progress-bar h-1.5"><div className="progress-fill" style={{ width: `${totalAtendimentos>0?Math.round((cancelados/totalAtendimentos)*100):0}%`, background: "#f59e0b" }} /></div>
           </div>
           <div className="glass-card card-interactive rounded-2xl p-4">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-bold text-[var(--text-label)] uppercase tracking-wider">Reagendados</span>
+              <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Reagendados</span>
               <span className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/15 flex items-center justify-center"><RotateCcw size={14} className="text-blue-400" /></span>
             </div>
             <div className="text-2xl font-extrabold text-white">{reagendados}</div>
-            <div className="text-xs text-[var(--text-muted)] mt-1">Remarcações</div>
+            <div className="text-xs text-[var(--text-secondary)] mt-1">Remarcações</div>
             <div className="mt-3 progress-bar h-1.5"><div className="progress-fill" style={{ width: `${totalAtendimentos>0?Math.round((reagendados/totalAtendimentos)*100):0}%`, background: "#3b82f6" }} /></div>
           </div>
           <div className="glass-card card-interactive rounded-2xl p-4">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-bold text-[var(--text-label)] uppercase tracking-wider">Concluídos</span>
+              <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">Concluídos</span>
               <span className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/15 flex items-center justify-center"><CalendarCheck size={14} className="text-emerald-400" /></span>
             </div>
             <div className="text-2xl font-extrabold text-white">{concluidos}</div>
-            <div className="text-xs text-[var(--text-muted)] mt-1">{taxaConclusao}% concluído</div>
+            <div className="text-xs text-[var(--text-secondary)] mt-1">{taxaConclusao}% concluído</div>
             <div className="mt-3 progress-bar h-1.5"><div className="progress-fill" style={{ width: `${taxaConclusao}%`, background: "#10b981" }} /></div>
           </div>
         </div>
@@ -915,7 +915,7 @@ function MetricCard({ title, value, suffix, change, tone = "neutral", icon: Icon
             ? "bg-[var(--status-concluido-bg)] text-[var(--status-concluido)] border border-[rgba(77,167,104,0.2)]"
             : tone === "warning"
             ? "bg-amber-500/10 text-amber-400 border border-amber-500/20"
-            : "bg-white/[0.06] text-[var(--text-label)]"
+            : "bg-white/[0.06] text-[var(--text-secondary)]"
         }`}>
           {change}
         </div>
