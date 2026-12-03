@@ -400,7 +400,7 @@ export default function DashboardPage() {
             />
             <MetricCard
               title="Concluídos" value={concluidos} suffix="" change={`${taxaConclusao}%`}
-              spark={{ points: sparkConcluidos, color: "#10b981" }}
+              spark={{ points: sparkConcluidos, color: "var(--accent-text)" }}
               tone="positive" icon={UserCheck}
               color="text-emerald-400" bgColor="bg-emerald-500/10" borderColor="border-emerald-500/15"
               hoverClass="metric-card-green"
@@ -446,7 +446,7 @@ export default function DashboardPage() {
             </div>
             <div className="text-2xl font-extrabold text-white">{concluidos}</div>
             <div className="text-xs text-[var(--text-secondary)] mt-1">{taxaConclusao}% concluído</div>
-            <div className="mt-3 progress-bar h-1.5"><div className="progress-fill" style={{ width: `${taxaConclusao}%`, background: "#10b981" }} /></div>
+            <div className="mt-3 progress-bar h-1.5"><div className="progress-fill" style={{ width: `${taxaConclusao}%`, background: "var(--primary)" }} /></div>
           </div>
         </div>
       )}
@@ -1031,8 +1031,8 @@ function MiniSpark({ points, color, active }: { points: number[]; color: string;
   const last = pts[pts.length - 1];
   return (
     <svg width={w} height={h} className="ml-1 align-middle" aria-hidden="true">
-      <polyline points={pts.join(" ")} fill="none" stroke={color} strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" opacity={active ? 0.95 : 0.55} />
-      <circle cx={last.split(",")[0]} cy={last.split(",")[1]} r={2} fill={color} opacity={active ? 0.95 : 0.6} />
+      <polyline points={pts.join(" ")} fill="none" style={{ stroke: color }} strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" opacity={active ? 0.95 : 0.55} />
+      <circle cx={last.split(",")[0]} cy={last.split(",")[1]} r={2} style={{ fill: color }} opacity={active ? 0.95 : 0.6} />
     </svg>
   );
 }
@@ -1086,7 +1086,7 @@ function buildHeat(atendimentos: AtendimentoResumo[], weeks: number): HeatDay[][
 }
 
 const DONUT_SEGS = [
-  { key: "Concluído", color: "#10b981" },
+  { key: "Concluído", color: "var(--accent-text)" },
   { key: "Atendido", color: "#3b82f6" },
   { key: "Confirmado", color: "var(--primary)" },
   { key: "Reagendado", color: "#38bdf8" },

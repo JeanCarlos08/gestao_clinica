@@ -32,9 +32,9 @@
   --foreground:       #e3f3e8;
 
   /* Text hierarchy */
-  --text-muted:       #3f5c4b;
-  --text-label:       #6f917c;
-  --text-secondary:   #9cbbaa;
+  --text-muted:       #7d9c8c;
+  --text-label:       #a3c1b1;
+  --text-secondary:   #c3dacd;
 
   /* Borders */
   --border:           #10251a;
@@ -59,8 +59,8 @@
   --status-agendado-bg:   rgba(59,130,246,0.08);
 
   /* Shadows & Glows */
-  --glow-primary:   0 0 32px rgba(77,167,104,0.18);
-  --glow-sm:        0 0 12px rgba(77,167,104,0.15);
+  --glow-primary:   0 0 32px color-mix(in srgb, var(--primary) 18%, transparent);
+  --glow-sm:        0 0 12px color-mix(in srgb, var(--primary) 15%, transparent);
   --shadow-card:    0 8px 32px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.025) inset;
   --shadow-float:   0 20px 60px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.04) inset;
 }
@@ -75,9 +75,9 @@ html {
 body {
   min-height: -webkit-fill-available;
   background:
-    radial-gradient(ellipse 1200px 700px at 75% -10%, rgba(77,167,104,0.07) 0%, transparent 60%),
-    radial-gradient(ellipse 700px 500px at -5% 70%, rgba(77,167,104,0.04) 0%, transparent 60%),
-    radial-gradient(ellipse 500px 400px at 50% 110%, rgba(123,207,138,0.03) 0%, transparent 60%),
+    radial-gradient(ellipse 1200px 700px at 75% -10%, color-mix(in srgb, var(--primary) 8%, transparent) 0%, transparent 60%),
+    radial-gradient(ellipse 700px 500px at -5% 70%, color-mix(in srgb, var(--primary) 5%, transparent) 0%, transparent 60%),
+    radial-gradient(ellipse 500px 400px at 50% 110%, color-mix(in srgb, var(--primary) 4%, transparent) 0%, transparent 60%),
     var(--background-soft);
   color: var(--foreground);
   font-family: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
@@ -253,8 +253,8 @@ main {
   animation: pulseGreen 2s ease-in-out infinite;
 }
 @keyframes pulseGreen {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(77,167,104,0.4); }
-  50%       { box-shadow: 0 0 0 6px rgba(77,167,104,0); }
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 40%, transparent); }
+  50%       { box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 0%, transparent); }
 }
 
 .pulse-amber {
@@ -432,7 +432,7 @@ main {
 
 /* ── Metric card glow on hover ──────────────────────────── */
 .metric-card-blue:hover   { border-color: rgba(59,130,246,0.25) !important; box-shadow: 0 0 24px rgba(59,130,246,0.08); }
-.metric-card-green:hover  { border-color: rgba(77,167,104,0.25) !important; box-shadow: 0 0 24px rgba(77,167,104,0.08); }
+.metric-card-green:hover  { border-color: color-mix(in srgb, var(--primary) 30%, transparent) !important; box-shadow: 0 0 24px color-mix(in srgb, var(--primary) 10%, transparent); }
 .metric-card-purple:hover { border-color: rgba(168,85,247,0.25) !important; box-shadow: 0 0 24px rgba(168,85,247,0.08); }
 .metric-card-amber:hover  { border-color: rgba(245,158,11,0.25) !important; box-shadow: 0 0 24px rgba(245,158,11,0.08); }
 
@@ -446,7 +446,7 @@ main {
 .progress-fill {
   height: 100%;
   border-radius: 99px;
-  background: linear-gradient(90deg, #1E7A46, #7BCF8A);
+  background: linear-gradient(90deg, var(--primary-hover), var(--primary-bright));
   transition: width 1s cubic-bezier(0.16,1,0.3,1);
 }
 
@@ -629,9 +629,9 @@ a:focus-visible {
   --card-hover:       #f3f9f4;
   --foreground:       #123322;
 
-  --text-muted:       #7a9484;
-  --text-label:       #9aae9f;
-  --text-secondary:   #45604d;
+  --text-muted:       #5c7a68;
+  --text-label:       #6f8a7a;
+  --text-secondary:   #38513f;
 
   --border:           #dfe9e1;
   --border-light:     #cfdfd3;
@@ -649,8 +649,8 @@ a:focus-visible {
   --status-agendado:      #2563eb;
   --status-agendado-bg:   rgba(59,130,246,0.1);
 
-  --glow-primary:   0 0 32px rgba(29,139,68,0.12);
-  --glow-sm:        0 0 12px rgba(29,139,68,0.1);
+  --glow-primary:   0 0 32px color-mix(in srgb, var(--primary) 12%, transparent);
+  --glow-sm:        0 0 12px color-mix(in srgb, var(--primary) 10%, transparent);
   --shadow-card:    0 8px 32px rgba(22,58,37,0.08), 0 1px 0 rgba(255,255,255,0.9) inset;
   --shadow-float:   0 20px 60px rgba(22,58,37,0.12), 0 1px 0 rgba(255,255,255,0.95) inset;
 }
@@ -805,7 +805,10 @@ a:focus-visible {
 }
 [data-theme="light"] .table-premium tbody tr:hover { background: rgba(29,139,68,0.06); }
 [data-theme="light"] .gradient-text {
-  background: linear-gradient(135deg, #1d8b44 0%, #166b3a 60%, #0d3a22 100%);
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--primary) 72%, #000000) 0%,
+    color-mix(in srgb, var(--primary) 55%, #000000) 60%,
+    color-mix(in srgb, var(--primary) 40%, #000000) 100%);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -1224,11 +1227,11 @@ h1, h2, h3 { letter-spacing: -0.012em; }
 }
 .glass-card:hover {
   background: linear-gradient(160deg, rgba(255,255,255,0.17) 0%, rgba(255,255,255,0.075) 100%);
-  border-color: rgba(123,207,138,0.32);
+  border-color: color-mix(in srgb, var(--primary) 38%, transparent);
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,0.18),
     0 18px 44px -18px rgba(0,0,0,0.65),
-    0 0 0 1px rgba(123,207,138,0.10);
+    0 0 0 1px color-mix(in srgb, var(--primary) 12%, transparent);
 }
 
 /* Legibilidade reforcada dentro dos cards de vidro */
@@ -1236,7 +1239,10 @@ h1, h2, h3 { letter-spacing: -0.012em; }
 .glass-card .text-3xl {
   text-shadow: 0 1px 10px rgba(0,0,0,0.55);
 }
-.glass-card.card-dashboard h3 { color: #d6ecdf; }
+[data-theme="light"] .glass-card .text-2xl,
+[data-theme="light"] .glass-card .text-3xl { text-shadow: none; }
+.glass-card.card-dashboard h3 { color: #eaf6ee; }
+[data-theme="light"] .glass-card.card-dashboard h3 { color: var(--foreground); }
 [data-theme="light"] .glass-card {
   background: linear-gradient(160deg, rgba(255,255,255,0.94) 0%, rgba(244,250,245,0.88) 100%);
   border-color: rgba(22,58,37,0.10);
@@ -1249,16 +1255,19 @@ h1, h2, h3 { letter-spacing: -0.012em; }
 
 /* Botoes: gradiente mais vivo + relevo */
 .btn-primary {
-  background: linear-gradient(135deg, #2a8f55 0%, #1E7A46 45%, #0d3a22 100%);
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--primary) 78%, #000000) 0%,
+    color-mix(in srgb, var(--primary) 62%, #000000) 50%,
+    color-mix(in srgb, var(--primary) 45%, #000000) 100%);
   box-shadow:
-    0 6px 22px -6px rgba(77,167,104,0.55),
+    0 6px 22px -6px color-mix(in srgb, var(--primary) 55%, transparent),
     inset 0 1px 0 rgba(255,255,255,0.18),
     inset 0 -1px 0 rgba(0,0,0,0.20);
 }
 .btn-primary:hover:not(:disabled) {
   transform: translateY(-1px);
   box-shadow:
-    0 12px 30px -8px rgba(77,167,104,0.60),
+    0 12px 30px -8px color-mix(in srgb, var(--primary) 60%, transparent),
     inset 0 1px 0 rgba(255,255,255,0.22);
 }
 .btn-primary:active:not(:disabled) { transform: translateY(0) scale(0.985); }
@@ -1270,7 +1279,7 @@ h1, h2, h3 { letter-spacing: -0.012em; }
 }
 .btn-secondary:hover:not(:disabled) {
   background: rgba(255,255,255,0.08);
-  border-color: rgba(123,207,138,0.30);
+  border-color: color-mix(in srgb, var(--primary) 40%, transparent);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), 0 8px 22px -14px rgba(0,0,0,0.60);
 }
 
@@ -1341,3 +1350,38 @@ h1, h2, h3 { letter-spacing: -0.012em; }
   width: 16px; height: 16px; border-radius: 50%;
   background: #fff; border: 2px solid rgba(0,0,0,0.35); cursor: pointer;
 }
+
+/* ── Accent consistente na área de conteúdo ─────────────────
+   Mapeia as classes esmeralda fixas para o accent atual,
+   mantendo o menu lateral na marca esmeralda. */
+:root { --accent-text: color-mix(in srgb, var(--primary) 52%, #ffffff); }
+[data-theme="light"] { --accent-text: color-mix(in srgb, var(--primary) 70%, #000000); }
+
+main .text-emerald-400,
+main .text-emerald-300 { color: var(--accent-text) !important; }
+
+main .bg-emerald-500 { background-color: var(--primary) !important; }
+main .bg-emerald-400 { background-color: var(--accent-text) !important; }
+
+main .bg-emerald-500\/10,
+main .bg-emerald-500\/15,
+main .bg-emerald-500\/20,
+main .bg-emerald-500\/\[0\.04\] { background-color: color-mix(in srgb, var(--primary) 12%, transparent) !important; }
+
+main .border-emerald-500\/10,
+main .border-emerald-500\/15,
+main .border-emerald-500\/20,
+main .border-emerald-500\/25,
+main .border-emerald-500\/30,
+main .border-emerald-500\/50 { border-color: color-mix(in srgb, var(--primary) 26%, transparent) !important; }
+
+main .ring-emerald-400 { --tw-ring-color: var(--accent-text) !important; }
+main .focus-visible\:ring-emerald-400:focus-visible { --tw-ring-color: var(--accent-text) !important; }
+
+main .hover\:bg-emerald-500\/20:hover,
+main .hover\:bg-emerald-600:hover { background-color: color-mix(in srgb, var(--primary) 82%, #000000) !important; }
+main .hover\:text-emerald-400:hover { color: var(--accent-text) !important; }
+main .hover\:border-emerald-500\/30:hover { border-color: color-mix(in srgb, var(--primary) 45%, transparent) !important; }
+
+main .from-emerald-500\/20 { --tw-gradient-from: color-mix(in srgb, var(--primary) 20%, transparent) !important; }
+main .from-emerald-500\/10 { --tw-gradient-from: color-mix(in srgb, var(--primary) 10%, transparent) !important; }
