@@ -4,20 +4,8 @@ import { createAccessToken, createRefreshToken } from "@/lib/jwt";
 import { verifyPassword } from "@/lib/password";
 import { config } from "@/lib/config";
 import { getClientIp, jsonOk, jsonError } from "@/lib/utils";
-import { ensureInitialized } from "@/lib/db";
-
-let schemaReady = false;
-
-async function ensureDb() {
-  if (!schemaReady) {
-    await ensureInitialized();
-    schemaReady = true;
-  }
-}
 
 export async function POST(request: NextRequest) {
-  await ensureDb();
-
   let username: string;
   let password: string;
 
