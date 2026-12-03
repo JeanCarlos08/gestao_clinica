@@ -420,9 +420,9 @@ export default function PacientesPage() {
   const totalAtendimentos = pacientes.reduce((s, p) => s + p.total_atendimentos, 0);
 
   return (
-    <div className="flex-1 overflow-y-auto overflow-x-auto p-4 sm:p-8 scrollbar-hide fade-up">
+    <div className="flex-1 overflow-y-auto overflow-x-auto p-4 pb-24 sm:p-8 scrollbar-hide fade-up">
       {/* Header */}
-      <div className="flex items-start justify-between gap-4 mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <div className="w-8 h-8 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
@@ -433,14 +433,14 @@ export default function PacientesPage() {
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Gestão de Pacientes</h1>
           <p className="text-[var(--text-muted)] text-sm mt-1">Cadastre e gerencie dados dos pacientes</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
           <button onClick={() => mutate()} disabled={loading}
             className="flex items-center gap-2 bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]/40 text-white px-4 py-2 rounded-xl text-sm transition-all disabled:opacity-50 hover:bg-[var(--card-hover)]">
             {loading ? <Loader2 size={15} className="animate-spin" /> : <RefreshCw size={15} />}
             <span className="hidden sm:inline">Atualizar</span>
           </button>
           <button onClick={openNew}
-            className="btn-motion btn-shine flex items-center justify-center gap-2 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-black font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-[0_0_20px_rgba(77,167,104,0.3)]">
+            className="btn-motion btn-shine flex flex-1 sm:flex-none items-center justify-center gap-2 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-black font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-[0_0_20px_rgba(77,167,104,0.3)]">
             <Plus size={16} strokeWidth={2.5} /> Novo Paciente
           </button>
         </div>

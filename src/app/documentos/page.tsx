@@ -69,10 +69,10 @@ export default function DocumentosPage() {
   );
 
   return (
-    <div className="flex-1 overflow-y-auto overflow-x-auto p-4 sm:p-8 scrollbar-hide fade-up">
+    <div className="flex-1 overflow-y-auto overflow-x-auto p-4 pb-24 sm:p-8 scrollbar-hide fade-up">
 
       {/* Header */}
-      <div className="flex items-start justify-between gap-4 mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
@@ -86,7 +86,7 @@ export default function DocumentosPage() {
         <button
           onClick={fetchPatients}
           disabled={loading}
-          className="flex items-center gap-2 bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]/40 text-white px-4 py-2 rounded-xl text-sm transition-all disabled:opacity-50 hover:bg-[var(--card-hover)]"
+          className="flex items-center gap-2 self-start sm:self-auto bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]/40 text-white px-4 py-2 rounded-xl text-sm transition-all disabled:opacity-50 hover:bg-[var(--card-hover)]"
         >
           {loading ? <Loader2 size={15} className="animate-spin" /> : <RefreshCw size={15} />}
           <span className="hidden sm:inline">Atualizar</span>

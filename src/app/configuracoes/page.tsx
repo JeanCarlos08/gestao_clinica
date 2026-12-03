@@ -326,7 +326,7 @@ export default function ConfigPage() {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto overflow-x-auto p-4 sm:p-8 scrollbar-hide fade-up">
+    <div className="flex-1 overflow-y-auto overflow-x-auto p-4 pb-24 sm:p-8 scrollbar-hide fade-up">
       {/* Header */}
       <div className="flex items-start justify-between mb-8">
         <div>
@@ -389,8 +389,8 @@ export default function ConfigPage() {
               {activeTab === "clinica" && (
                 <form onSubmit={handleSave}>
                   <div className="p-6 sm:p-8 border-b border-[var(--border)] flex flex-col gap-8">
-                    <div className="flex items-center gap-6">
-                      <div className="w-24 h-24 rounded-2xl border-2 border-dashed border-[var(--border)] hover:border-[var(--primary)]/50 transition-colors bg-[var(--card)] flex items-center justify-center overflow-hidden cursor-pointer group relative shadow-inner" onClick={() => logoRef.current?.click()}>
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
+                      <div className="w-24 h-24 rounded-2xl border-2 border-dashed border-[var(--border)] hover:border-[var(--primary)]/50 transition-colors bg-[var(--card)] flex items-center justify-center overflow-hidden cursor-pointer group relative shadow-inner shrink-0" onClick={() => logoRef.current?.click()}>
                         {uploading === "clinic_logo" ? (
                           <RefreshCw size={22} className="animate-spin text-[var(--primary)]" />
                         ) : config.clinic_logo_base64 ? (

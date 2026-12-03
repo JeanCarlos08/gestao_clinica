@@ -105,10 +105,10 @@ export default function RelatoriosPage() {
   const total = stats ? Object.values(stats.por_status).reduce((a, b) => a + b, 0) : 0;
 
   return (
-    <div className="flex-1 overflow-y-auto overflow-x-auto p-4 sm:p-8 scrollbar-hide">
+    <div className="flex-1 overflow-y-auto overflow-x-auto p-4 pb-24 sm:p-8 scrollbar-hide">
 
       {/* Header */}
-      <div className="flex items-start justify-between mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <div className="w-8 h-8 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
@@ -121,7 +121,7 @@ export default function RelatoriosPage() {
         </div>
         <button
           onClick={exportCSV}
-          className="btn-motion btn-shine flex items-center gap-2 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-black font-bold px-4 py-2.5 rounded-xl text-sm shadow-[0_0_20px_rgba(77,167,104,0.3)]"
+          className="btn-motion btn-shine flex w-full sm:w-auto items-center justify-center gap-2 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-black font-bold px-4 py-2.5 rounded-xl text-sm shadow-[0_0_20px_rgba(77,167,104,0.3)]"
         >
           <Download size={15} /> Exportar CSV
         </button>

@@ -120,9 +120,9 @@ export default function UploadPage() {
   const totalKB = arquivos.reduce((s, a) => s + (a.size_kb ?? 0), 0);
 
   return (
-    <div className="flex-1 overflow-y-auto overflow-x-auto p-4 sm:p-8 scrollbar-hide fade-up">
+    <div className="flex-1 overflow-y-auto overflow-x-auto p-4 pb-24 sm:p-8 scrollbar-hide fade-up">
       {/* Header */}
-      <div className="flex items-start justify-between mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <div className="w-8 h-8 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center">
@@ -134,7 +134,7 @@ export default function UploadPage() {
           <p className="text-[var(--text-muted)] text-sm mt-1">Armazene PDFs e documentos de forma segura no sistema.</p>
         </div>
         <button onClick={() => mutate()} disabled={loading}
-          className="btn-motion flex items-center gap-2 bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]/40 text-white px-4 py-2 rounded-xl text-sm disabled:opacity-50 hover:bg-[var(--card-hover)]">
+          className="btn-motion flex items-center gap-2 self-start sm:self-auto bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]/40 text-white px-4 py-2 rounded-xl text-sm disabled:opacity-50 hover:bg-[var(--card-hover)]">
           <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
           <span className="hidden sm:inline">Atualizar</span>
         </button>

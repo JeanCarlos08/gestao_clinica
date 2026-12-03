@@ -68,7 +68,7 @@ export default function AiChatPopup() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? "Fechar assistente IA" : "Abrir assistente IA"}
-        className="fixed bottom-5 right-5 z-[90] w-14 h-14 rounded-full bg-[linear-gradient(135deg,#4DA768,#1E7A46)] text-[#052417] flex items-center justify-center shadow-[0_6px_28px_rgba(77,167,104,0.45)] hover:shadow-[0_6px_36px_rgba(77,167,104,0.65)] hover:scale-105 active:scale-95 transition-all duration-200"
+        className="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[linear-gradient(135deg,#4DA768,#1E7A46)] text-[#052417] flex items-center justify-center shadow-[0_6px_28px_rgba(77,167,104,0.45)] hover:shadow-[0_6px_36px_rgba(77,167,104,0.65)] hover:scale-105 active:scale-95 transition-all duration-200"
       >
         {open ? <X size={22} strokeWidth={2.5} /> : <MessageCircle size={22} strokeWidth={2.5} />}
         {!open && (
@@ -78,7 +78,7 @@ export default function AiChatPopup() {
 
       {/* Popup */}
       {open && (
-        <div className="fixed bottom-24 right-5 z-[90] w-[min(400px,calc(100vw-2.5rem))] max-h-[min(560px,calc(100dvh-7rem))] flex flex-col rounded-2xl border border-[rgba(142,227,154,0.25)] bg-[#0a1810]/95 backdrop-blur-xl shadow-[0_24px_80px_rgba(0,0,0,0.55),0_0_0_1px_rgba(255,255,255,0.04)] overflow-hidden animate-[popupIn_0.25s_ease]">
+        <div className="fixed bottom-24 right-5 z-40 w-[min(400px,calc(100vw-2.5rem))] max-h-[min(560px,calc(100dvh-7rem))] flex flex-col rounded-2xl border border-[rgba(142,227,154,0.25)] bg-[#0a1810]/95 backdrop-blur-xl shadow-[0_24px_80px_rgba(0,0,0,0.55),0_0_0_1px_rgba(255,255,255,0.04)] overflow-hidden animate-[popupIn_0.25s_ease]">
           {/* Header */}
           <div className="flex items-center gap-3 px-4 py-3 border-b border-[rgba(142,227,154,0.18)] bg-[linear-gradient(135deg,rgba(77,167,104,0.22),transparent)] flex-shrink-0">
             <div className="w-9 h-9 rounded-xl bg-[linear-gradient(135deg,#4DA768,#8ee39a)] flex items-center justify-center shadow-[0_0_16px_rgba(77,167,104,0.4)] flex-shrink-0">

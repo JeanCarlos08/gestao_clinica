@@ -253,7 +253,7 @@ export default function DashboardPage() {
   const latency = health?.latency_ms ? `• ${health.latency_ms}ms` : "";
 
   return (
-    <div className="p-4 sm:p-8 w-full h-full overflow-y-auto scrollbar-hide bg-transparent fade-up">
+    <div className="p-4 pb-24 sm:p-8 w-full h-full overflow-y-auto scrollbar-hide bg-transparent fade-up">
 
       {/* ── Header com data e Postgres (layout do print) ──────── */}
       <div className="flex flex-col gap-1 mb-6">
@@ -401,6 +401,7 @@ export default function DashboardPage() {
             <MetricCard
               title="Concluídos" value={concluidos} suffix="" change={`${taxaConclusao}%`}
               spark={{ points: sparkConcluidos, color: "var(--accent-text)" }}
+              className="col-span-2 sm:col-span-1"
               tone="positive" icon={UserCheck}
               color="text-emerald-400" bgColor="bg-emerald-500/10" borderColor="border-emerald-500/15"
               hoverClass="metric-card-green"
@@ -862,6 +863,7 @@ interface MetricCardProps {
   bgColor: string;
   borderColor: string;
   hoverClass?: string;
+  className?: string;
 }
 
 // ── Interações premium (framer-motion) ─────────────────────
@@ -897,9 +899,9 @@ function TiltCard({ children }: { children: React.ReactNode }) {
   );
 }
 
-function MetricCard({ title, value, suffix, change, tone = "neutral", icon: Icon, color, bgColor, borderColor, hoverClass = "", spark }: MetricCardProps) {
+function MetricCard({ title, value, suffix, change, tone = "neutral", icon: Icon, color, bgColor, borderColor, hoverClass = "", className = "", spark }: MetricCardProps) {
   return (
-    <div className={`glass-card card-dashboard card-shine ${hoverClass} fade-up card-interactive`}>
+    <div className={`glass-card card-dashboard card-shine ${hoverClass} ${className} fade-up card-interactive`}>
      <TiltCard>
       {/* Top accent line - estética psicologia premium */}
       <div className="absolute top-0 left-4 right-4 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-60 group-hover:via-[var(--primary)]/30 transition-all duration-500" />
