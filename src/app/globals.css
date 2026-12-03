@@ -1294,3 +1294,26 @@ h1, h2, h3 { letter-spacing: -0.012em; }
   letter-spacing: 0.02em;
 }
 [data-theme="light"] .table-premium thead th { background: rgba(22,58,37,0.03); }
+
+/* Animacoes dos cards: brilho que varre + icone com pop */
+.card-shine { position: relative; overflow: hidden; }
+.card-shine::after {
+  content: "";
+  position: absolute; top: -20%; bottom: -20%; left: 0; width: 42%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.16), transparent);
+  transform: translateX(-180%) skewX(-16deg);
+  opacity: 0; pointer-events: none; z-index: 2;
+}
+.card-shine:hover::after { opacity: 1; animation: cardShine .85s ease; }
+@keyframes cardShine {
+  0% { transform: translateX(-180%) skewX(-16deg); }
+  100% { transform: translateX(320%) skewX(-16deg); }
+}
+.card-icon { transition: transform .28s cubic-bezier(.34,1.56,.64,1); }
+.card-shine:hover .card-icon { transform: scale(1.12) rotate(-4deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-shine::after { animation: none !important; opacity: 0 !important; }
+  .card-icon { transition: none !important; }
+  .card-shine:hover .card-icon { transform: none !important; }
+}
