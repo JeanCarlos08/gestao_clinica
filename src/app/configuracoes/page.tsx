@@ -48,6 +48,10 @@ export default function ConfigPage() {
   const [accent, setAccent] = useState<string>((() => {
     try { return localStorage.getItem("accent") || "esmeralda"; } catch { return "esmeralda"; }
   })());
+  const [customHue, setCustomHue] = useState<number>(137);
+  const [customSat, setCustomSat] = useState<number>(38);
+  const [customLight, setCustomLight] = useState<number>(48);
+  const saveAccentTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [logs, setLogs] = useState<AuditLog[]>([]);
 
   const logoRef = useRef<HTMLInputElement>(null);
@@ -55,6 +59,16 @@ export default function ConfigPage() {
   const bgRef = useRef<HTMLInputElement>(null);
 
   const getToken = () => localStorage.getItem("token");
+
+  useEffect(() => {
+    try {
+      const a = localStorage.getItem("accent") || "";
+      if (a.startsWith("custom:")) {
+        const [h, s, l] = a.slice(7).split(",").map(Number);
+        if (![h, s, l].some((n) => Number.isNaN(n))) { setCustomHue(h); setCustomSat(s); setCustomLight(l); }
+      }
+    } catch {}
+  }, []);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -72,7 +86,17 @@ export default function ConfigPage() {
           setClinica(d.clinica);
           setConfig(d.clinica || { clinic_name: "", clinic_logo_base64: null, user_photo_base64: null });
           const acc = (d.clinica as unknown as { accent_color?: string })?.accent_color;
-          if (acc) { setAccent(acc); document.documentElement.setAttribute("data-accent", acc); localStorage.setItem("accent", acc); }
+          if (acc) {
+            if (acc.startsWith("custom:")) {
+              const [h, s, l] = acc.slice(7).split(",").map(Number);
+              if (![h, s, l].some((n) => Number.isNaN(n))) applyCustom(h, s, l, false);
+            } else {
+              clearCustomVars();
+              setAccent(acc);
+              document.documentElement.setAttribute("data-accent", acc);
+              localStorage.setItem("accent", acc);
+            }
+          }
           const dCl = (d.clinica || {}) as Record<string, string>;
           if (dCl.app_background === "custom" && dCl.app_bg_custom) {
             setAppBg("custom");
@@ -117,14 +141,57 @@ export default function ConfigPage() {
     } catch {}
   };
 
+  const clearCustomVars = () => {
+    const root = document.documentElement;
+    ["--primary", "--primary-hover", "--primary-strong", "--primary-bright", "--primary-dim"].forEach((v) => root.style.removeProperty(v));
+  };
+
+  const persistAccent = (value: string) => {
+    if (saveAccentTimer.current) clearTimeout(saveAccentTimer.current);
+    saveAccentTimer.current = setTimeout(async () => {
+      const tk = getToken();
+      if (!tk) return;
+      try {
+        await fetch(`${API_BASE}/configuracoes`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${tk}` },
+          body: JSON.stringify({ accent_color: value }),
+        });
+      } catch {}
+    }, 450);
+  };
+
+  const applyCustom = (h: number, s: number, l: number, persist = true) => {
+    setCustomHue(h); setCustomSat(s); setCustomLight(l);
+    const root = document.documentElement;
+    root.style.setProperty("--primary", `hsl(${h}, ${s}%, ${l}%)`);
+    root.style.setProperty("--primary-hover", `hsl(${h}, ${s}%, ${Math.max(0, l - 8)}%)`);
+    root.style.setProperty("--primary-strong", `hsl(${h}, ${s}%, ${Math.max(0, l - 16)}%)`);
+    root.style.setProperty("--primary-bright", `hsl(${h}, ${Math.max(0, s - 10)}%, ${Math.min(100, l + 16)}%)`);
+    root.style.setProperty("--primary-dim", `hsla(${h}, ${s}%, ${l}%, 0.12)`);
+    root.removeAttribute("data-accent");
+    setAccent("custom");
+    const value = `custom:${h},${s},${l}`;
+    try { localStorage.setItem("accent", value); } catch {}
+    if (persist) persistAccent(value);
+  };
+
   const ACCENTS: { id: string; nome: string; hex: string }[] = [
     { id: "esmeralda", nome: "Esmeralda", hex: "#4DA768" },
     { id: "petroleo", nome: "Azul-petróleo", hex: "#2E86AB" },
     { id: "vinho", nome: "Vinho", hex: "#C05650" },
     { id: "dourado", nome: "Dourado", hex: "#C99A27" },
+    { id: "oceano", nome: "Azul", hex: "#3B82F6" },
+    { id: "turquesa", nome: "Turquesa", hex: "#06B6D4" },
+    { id: "violeta", nome: "Violeta", hex: "#8B5CF6" },
+    { id: "rosa", nome: "Rosa", hex: "#EC4899" },
+    { id: "coral", nome: "Coral", hex: "#F97316" },
+    { id: "lima", nome: "Verde-limão", hex: "#84CC16" },
+    { id: "grafite", nome: "Grafite", hex: "#64748B" },
   ];
 
   const applyAccent = async (id: string) => {
+    clearCustomVars();
     setAccent(id);
     document.documentElement.setAttribute("data-accent", id === "esmeralda" ? "" : id);
     if (id === "esmeralda") document.documentElement.removeAttribute("data-accent");
@@ -404,6 +471,41 @@ export default function ConfigPage() {
                                 {accent === a.id && <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]" />}
                               </button>
                             ))}
+                          </div>
+
+                          <div className={`mt-3 rounded-xl border p-3 transition-colors ${accent.startsWith("custom:") ? "border-[var(--primary)]/50 bg-[var(--primary)]/[0.06]" : "border-[var(--border)] bg-white/[0.02]"}`}>
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-[10px] font-bold text-[var(--text-label)] uppercase tracking-wider">Cor personalizada</span>
+                              <span className="text-[10px] font-bold tabular-nums" style={{ color: `hsl(${customHue}, ${customSat}%, ${customLight}%)` }}>
+                                {`hsl(${customHue}, ${customSat}%, ${customLight}%)`}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-3">
+                              <span className="w-10 h-10 rounded-full border-2 border-white/25 shadow-md flex-shrink-0" style={{ background: `hsl(${customHue}, ${customSat}%, ${customLight}%)` }} aria-hidden="true" />
+                              <div className="flex-1 min-w-0">
+                                <input
+                                  type="range" min={0} max={360} value={customHue}
+                                  onChange={(e) => applyCustom(Number(e.target.value), customSat, customLight)}
+                                  className="accent-hue w-full" aria-label="Matiz da cor"
+                                />
+                                <div className="flex items-center gap-3 mt-2">
+                                  <input
+                                    type="range" min={0} max={100} value={customSat}
+                                    onChange={(e) => applyCustom(customHue, Number(e.target.value), customLight)}
+                                    className="w-full cursor-pointer" style={{ accentColor: `hsl(${customHue}, ${customSat}%, ${customLight}%)` }} aria-label="Saturação"
+                                  />
+                                  <input
+                                    type="range" min={15} max={90} value={customLight}
+                                    onChange={(e) => applyCustom(customHue, customSat, Number(e.target.value))}
+                                    className="w-full cursor-pointer" style={{ accentColor: `hsl(${customHue}, ${customSat}%, ${customLight}%)` }} aria-label="Luminosidade"
+                                  />
+                                </div>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between mt-1.5 text-[9px] text-[var(--text-muted)]">
+                              <span>Arraste a faixa de cores para escolher</span>
+                              <span>Saturação · Luminosidade</span>
+                            </div>
                           </div>
                           <p className="text-[10px] text-[var(--text-muted)] mt-2">Aplica na hora na área de conteúdo do sistema (login e menu permanecem na marca esmeralda).</p>
                         <div className="accent-preview">
