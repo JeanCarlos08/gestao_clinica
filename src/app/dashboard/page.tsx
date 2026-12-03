@@ -677,7 +677,7 @@ function FaturamentoModal({ data, loading, ano, mes, onPrev, onNext, onClose }: 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/70 backdrop-blur-sm fade-up" onClick={onClose}>
-      <div className="premium-surface rounded-2xl border border-[var(--border)] w-full max-w-3xl max-h-[90dvh] overflow-y-auto scrollbar-hide" onClick={(e) => e.stopPropagation()}>
+      <div className="glass-card card-interactive rounded-2xl border border-[var(--glass-border)] w-full max-w-3xl max-h-[90dvh] overflow-y-auto scrollbar-hide" onClick={(e) => e.stopPropagation()}>
         {/* Header */}
         <div className="sticky top-0 z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 border-b border-[var(--border)] bg-[var(--card)]">
           <div>
