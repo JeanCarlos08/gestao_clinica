@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import useSWR from "swr";
@@ -137,6 +137,7 @@ export default function DashboardPage() {
   const [faturamentoOpen, setFaturamentoOpen] = useState(false);
   const [fatAno, setFatAno] = useState(() => new Date().getFullYear());
   const [fatMes, setFatMes] = useState(() => new Date().getMonth() + 1);
+  const autoMonthSet = useRef(false);
   const { data: fatData, isLoading: fatLoading } = useSWR<FaturamentoData>(
     `${API_BASE}/faturamento?ano=${fatAno}&mes=${fatMes}`,
     swrFetcher,
@@ -148,6 +149,23 @@ export default function DashboardPage() {
   const atendimentos: AtendimentoResumo[] = useMemo(() => payload?.atendimentos ?? [], [payload]);
   const loadingState = loading && !data;
   const hasError = !!error;
+
+  // Faturamento: se o mês atual não tem dados, mostra o mês mais recente com atendimentos
+  useEffect(() => {
+    if (autoMonthSet.current || atendimentos.length === 0) return;
+    const latestTs = atendimentos.reduce((max, a) => Math.max(max, toTimestamp(a.data, a.hora)), 0);
+    if (latestTs > 0) {
+      const d = new Date(latestTs);
+      const hoje = new Date();
+      const y = d.getFullYear();
+      const m = d.getMonth() + 1;
+      if (y !== hoje.getFullYear() || m !== hoje.getMonth() + 1) {
+        setFatAno(y);
+        setFatMes(m);
+      }
+    }
+    autoMonthSet.current = true;
+  }, [atendimentos]);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -363,12 +381,12 @@ export default function DashboardPage() {
               tabIndex={0}
               onClick={() => setFaturamentoOpen(true)}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setFaturamentoOpen(true); }}
-              className="cursor-outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-2xl"
+              className="h-full cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-2xl"
               aria-label="Ver detalhes do faturamento mensal"
               title="Ver detalhes do faturamento mensal"
             >
               <MetricCard
-                title="Faturamento" value={faturamentoTotal} suffix=",00" change="R$"
+                title="Faturamento" value={faturamentoTotal} suffix=",00" change={MESES_PT[fatMes - 1]?.slice(0, 3).toUpperCase() ?? "R$"}
                 tone="positive" icon={DollarSign}
                 color="text-emerald-400" bgColor="bg-emerald-500/10" borderColor="border-emerald-500/15"
                 hoverClass="metric-card-green"
